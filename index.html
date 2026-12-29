@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ceylin • 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy-deep: #240c11;
+      --burgundy-mid: #5a242e;
+      --rose-frame: #b77c7d;
+      --parchment-light: #fdf1ea;
+      --parchment-mid: #f2d5c9;
+      --ink: #4b2228;
+      --crimson: #b9382f;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 92%, rgba(255, 196, 120, 0.28), transparent 28%),
+        radial-gradient(circle at 88% 90%, rgba(255, 196, 120, 0.28), transparent 28%),
+        radial-gradient(circle at 50% 22%, #622833 0%, #331319 58%, #18070b 100%);
+      overflow-x: hidden;
+    }
+    .font-script { font-family: 'Alex Brush', cursive; }
+    .font-serif-elegant { font-family: 'Cormorant Garamond', serif; }
+    .font-hand { font-family: 'Caveat', cursive; }
+
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .candle-glow {
+      position: fixed;
+      bottom: -40px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 212, 138, 0.42) 0%, rgba(255, 155, 75, 0.12) 45%, transparent 72%);
+      filter: blur(10px);
+      animation: candleFlicker 3.2s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .candle-glow.left { left: -30px; }
+    .candle-glow.right { right: -30px; animation-delay: 1.4s; }
+    @keyframes candleFlicker {
+      0% { transform: scale(0.95); opacity: 0.72; }
+      50% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(0.98); opacity: 0.82; }
+    }
+    .snow-dot {
+      position: absolute;
+      top: -12px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #fff8ee 0%, rgba(255, 224, 178, 0.35) 70%, transparent 100%);
+      animation: snowFall linear infinite;
+    }
+    @keyframes snowFall {
+      0% { transform: translate3d(0, -16px, 0) scale(0.8); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.75; }
+      100% { transform: translate3d(var(--drift, 28px), 108vh, 0) scale(1.1); opacity: 0; }
+    }
+
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at 50% 25%, rgba(112, 43, 55, 0.96) 0%, rgba(42, 15, 21, 0.98) 65%, rgba(17, 6, 9, 1) 100%);
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 26px;
+      padding: 12px;
+      background: linear-gradient(145deg, #cfa09e 0%, #8e5258 50%, #5a2830 100%);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75);
+    }
+    .lock-inner {
+      border-radius: 18px;
+      padding: 32px 18px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 25%, #fdf2ec 0%, #f3d7cb 60%, #e5bfb2 100%);
+      box-shadow: inset 0 0 36px rgba(108, 46, 56, 0.18);
+    }
+    .cd-box {
+      background: linear-gradient(180deg, #fffaf7 0%, #f6dfd5 100%);
+      border: 1px solid rgba(132, 68, 76, 0.24);
+      border-radius: 14px;
+      padding: 12px 4px;
+      box-shadow: 0 8px 20px rgba(74, 26, 33, 0.12);
+    }
+
+    /* Kedi ve Çerçeve Kapsayıcısı */
+    .stage-wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1040px;
+      margin-top: 46px;
+    }
+
+    .outer-frame {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      border-radius: 24px;
+      padding: 10px;
+      background: linear-gradient(145deg, #d19b99 0%, #9f6066 36%, #783f47 72%, #55252d 100%);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72), inset 0 1px 2px rgba(255, 255, 255, 0.42);
+    }
+    @media (min-width: 640px) {
+      .outer-frame { padding: 14px; border-radius: 28px; }
+    }
+    .inner-parchment {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 52% 38%, #fff4ed 0%, #f5dcd1 52%, #e6c0b2 100%);
+      box-shadow: inset 0 0 48px rgba(104, 43, 53, 0.2);
+    }
+
+    /* Çerçevenin üstünden tırmanıp çıkan kedi animasyonu */
+    .peeking-cat {
+      position: absolute;
+      top: -66px;
+      left: 50%;
+      width: 128px;
+      height: 82px;
+      transform: translateX(-50%) translateY(68px);
+      z-index: 5; /* Çerçevenin arkasında */
+      pointer-events: none;
+      animation: catPeek 10s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+    .cat-paws {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 128px;
+      height: 24px;
+      transform: translateX(-50%) translateY(18px);
+      opacity: 0;
+      z-index: 20; /* Çerçevenin üstüne tutunan patiler */
+      pointer-events: none;
+      animation: pawsGrip 10s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes catPeek {
+      0%, 18% { transform: translateX(-50%) translateY(68px); }
+      28%, 58% { transform: translateX(-50%) translateY(0px); }
+      68%, 100% { transform: translateX(-50%) translateY(68px); }
+    }
+    @keyframes pawsGrip {
+      0%, 19% { transform: translateX(-50%) translateY(16px); opacity: 0; }
+      26%, 59% { transform: translateX(-50%) translateY(0px); opacity: 1; }
+      66%, 100% { transform: translateX(-50%) translateY(16px); opacity: 0; }
+    }
+    .cat-eye {
+      transform-origin: center;
+      animation: catBlink 4.2s infinite;
+    }
+    @keyframes catBlink {
+      0%, 44%, 48%, 100% { transform: scaleY(1); }
+      46% { transform: scaleY(0.1); }
+    }
+
+    .string-lights {
+      position: absolute;
+      top: 46px;
+      left: 0;
+      right: 0;
+      height: 50px;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .bulb {
+      position: absolute;
+      width: 8px;
+      height: 12px;
+      border-radius: 50% 50% 45% 45%;
+      background: #ffe39f;
+      box-shadow: 0 0 12px 3px rgba(255, 212, 120, 0.85);
+      animation: bulbPulse 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes bulbPulse {
+      0% { opacity: 0.5; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    .polaroid {
+      background: #fffdfb;
+      padding: 10px 10px 14px 10px;
+      border-radius: 5px;
+      transform: rotate(2.6deg);
+      box-shadow: 0 20px 38px rgba(56, 16, 22, 0.3), 0 3px 8px rgba(0, 0, 0, 0.14);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .polaroid:hover { transform: rotate(0.5deg) scale(1.02); }
+
+    .btn-anim {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-anim:active { transform: scale(0.97); }
+    .btn-yes {
+      background: linear-gradient(180deg, #d34c40 0%, #a32b23 100%);
+      box-shadow: 0 10px 24px rgba(163, 43, 35, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.38);
+    }
+    .btn-soft {
+      background: linear-gradient(180deg, #fff8f4 0%, #f3ddd3 100%);
+      border: 1px solid rgba(132, 68, 76, 0.28);
+      box-shadow: 0 8px 18px rgba(88, 38, 46, 0.14);
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.24); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.16); }
+      70% { transform: scale(1); }
+    }
+    .heart-beat { display: inline-block; animation: heartBeat 1.8s infinite; }
+
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      z-index: 90;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      to { transform: translateY(112vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center px-3 py-5 sm:px-6 sm:py-8">
+  <div class="candle-glow left"></div>
+  <div class="candle-glow right"></div>
+  <div id="ambientLayer" class="ambient-layer"></div>
+
+  <!-- KİLİT EKRANI (1 Ocak 2027 00:00:00 İstanbul / UTC+3) -->
+  <div id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-inner">
+        <p class="font-serif-elegant uppercase tracking-[0.24em] text-xs text-[#7c4249] mb-2">
+          İstanbul Saati • UTC+3
+        </p>
+        <h1 class="font-script text-6xl sm:text-7xl text-[#6b1d2a] leading-none mb-5">2027</h1>
+
+        <div class="grid grid-cols-4 gap-2 sm:gap-3.5 mb-5">
+          <div class="cd-box">
+            <div id="cdDays" class="font-serif-elegant text-2xl sm:text-5xl font-bold text-[#5e1924]">00</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-widest text-[#7c4249] mt-1">Gün</div>
+          </div>
+          <div class="cd-box">
+            <div id="cdHours" class="font-serif-elegant text-2xl sm:text-5xl font-bold text-[#5e1924]">00</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-widest text-[#7c4249] mt-1">Saat</div>
+          </div>
+          <div class="cd-box">
+            <div id="cdMinutes" class="font-serif-elegant text-2xl sm:text-5xl font-bold text-[#5e1924]">00</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-widest text-[#7c4249] mt-1">Dakika</div>
+          </div>
+          <div class="cd-box">
+            <div id="cdSeconds" class="font-serif-elegant text-2xl sm:text-5xl font-bold text-[#b9382f]">00</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-widest text-[#7c4249] mt-1">Saniye</div>
+          </div>
+        </div>
+
+        <p class="font-serif-elegant italic text-lg sm:text-xl text-[#502329]">
+          1 Ocak 2027 • 00:00:00
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANA WEB SİTESİ -->
+  <div id="mainContent" class="stage-wrap hidden">
+    <!-- Çerçevenin arkasından yukarı çıkan kedi başı -->
+    <div class="peeking-cat" aria-hidden="true">
+      <svg viewBox="0 0 140 90" width="128" height="82">
+        <!-- Kulaklar -->
+        <path d="M26 42 L18 10 Q36 16 48 30 Z" fill="#f7e5d7" stroke="#5e2a32" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M29 36 L24 17 Q35 21 42 30 Z" fill="#e8a6a6"/>
+        <path d="M114 42 L122 10 Q104 16 92 30 Z" fill="#f7e5d7" stroke="#5e2a32" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M111 36 L116 17 Q105 21 98 30 Z" fill="#e8a6a6"/>
+        <!-- Baş -->
+        <ellipse cx="70" cy="56" rx="46" ry="36" fill="#f7e5d7" stroke="#5e2a32" stroke-width="2.5"/>
+        <!-- Alın çizgileri -->
+        <path d="M62 24 Q70 28 78 24" stroke="#d8a287" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M65 30 Q70 33 75 30" stroke="#d8a287" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Gözler -->
+        <g class="cat-eye">
+          <ellipse cx="52" cy="50" rx="5.5" ry="6.5" fill="#3a1c21"/>
+          <circle cx="50.5" cy="48" r="2" fill="#fff"/>
+        </g>
+        <g class="cat-eye">
+          <ellipse cx="88" cy="50" rx="5.5" ry="6.5" fill="#3a1c21"/>
+          <circle cx="86.5" cy="48" r="2" fill="#fff"/>
+        </g>
+        <!-- Yanaklar -->
+        <ellipse cx="40" cy="58" rx="6" ry="3.5" fill="#e89a9a" opacity="0.55"/>
+        <ellipse cx="100" cy="58" rx="6" ry="3.5" fill="#e89a9a" opacity="0.55"/>
+        <!-- Burun & ağız -->
+        <path d="M66 56 Q70 53 74 56 Q70 61 66 56 Z" fill="#c95e66"/>
+        <path d="M70 60 Q65 65 61 62 M70 60 Q75 65 79 62" stroke="#5e2a32" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Bıyıklar -->
+        <path d="M36 56 L18 53 M36 61 L19 63" stroke="#5e2a32" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+        <path d="M104 56 L122 53 M104 61 L121 63" stroke="#5e2a32" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <!-- Çerçevenin üst kenarına tutunan patiler -->
+    <div class="cat-paws" aria-hidden="true">
+      <svg viewBox="0 0 140 28" width="128" height="24">
+        <!-- Sol pati -->
+        <ellipse cx="36" cy="14" rx="13" ry="10" fill="#f7e5d7" stroke="#5e2a32" stroke-width="2.4"/>
+        <path d="M31 19 L31 14 M36 20 L36 14 M41 19 L41 14" stroke="#5e2a32" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Sağ pati -->
+        <ellipse cx="104" cy="14" rx="13" ry="10" fill="#f7e5d7" stroke="#5e2a32" stroke-width="2.4"/>
+        <path d="M99 19 L99 14 M104 20 L104 14 M109 19 L109 14" stroke="#5e2a32" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <main class="outer-frame">
+      <div class="inner-parchment px-4 py-5 sm:px-9 sm:py-8">
+        <div id="stringLights" class="string-lights"></div>
+
+        <header class="relative z-10 flex items-center justify-between gap-2 border-b border-[#8b4a52]/15 pb-3.5 mb-6">
+          <span class="font-hand text-xl sm:text-2xl text-[#6b1d2a]">2027 • Yeni Yıl</span>
+          <button onclick="openModal('note')" title="Sürpriz Not"
+                  class="w-9 h-9 shrink-0 rounded-full bg-[#fff6f1]/90 border border-[#8b4a52]/25 flex items-center justify-center text-[#5a262e] hover:scale-105 transition shadow-sm">
+            🔔
+          </button>
+        </header>
+
+        <section class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-7 items-center py-2">
+          <div class="md:col-span-7 text-center md:text-left">
+            <span class="font-hand text-xl sm:text-2xl text-[#8b4a52]/90 -rotate-3 inline-block mb-1">
+              Seni çok seviyorum
+            </span>
+            <h2 class="font-script text-[44px] sm:text-6xl lg:text-[64px] text-[#6b1d2a] leading-[1.06]">
+              Ceylin, yeni yıla benimle girer misin?
+              <span class="heart-beat text-[#b9382f] ml-1">♥</span>
+            </h2>
+            <p class="font-serif-elegant text-lg sm:text-2xl text-[#502329] mt-3.5 max-w-xl mx-auto md:mx-0 leading-relaxed">
+              Hayatımın her yeni yılında, her yeni gününde yanımda olmanı istiyorum. Benimle sevgili olur musun?
+            </p>
+
+            <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3">
+              <button onclick="respond('EVET! (Bin kere evet! ✨)')"
+                      class="btn-anim btn-yes text-white font-semibold px-6 py-3.5 rounded-xl text-sm sm:text-base">
+                EVET! (Bin kere evet! ✨)
+              </button>
+              <button onclick="respond('Zaten her gün kalbimdesin ♥')"
+                      class="btn-anim btn-soft text-[#5e2a32] font-semibold px-5 py-3.5 rounded-xl text-sm sm:text-base">
+                Zaten her gün kalbimdesin ♥
+              </button>
+            </div>
+            <p id="responseStatus" class="hidden mt-3 text-sm font-medium text-[#7a212d]"></p>
+          </div>
+
+          <!-- Sağ taraf: Gerçek Beyaz Zambak (Lilium candidum) Polaroid -->
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div class="polaroid w-full max-w-[290px] sm:max-w-xs">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-sm bg-[#233326]">
+                <img
+                  id="lilyPhoto"
+                  src="https://upload.wikimedia.org/wikipedia/commons/f/f0/Lilium_candidum%2C_Tunisia_-_20110517.jpg"
+                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://upload.wikimedia.org/wikipedia/commons/5/54/01-Lilium_candidum_madonna_lily.jpg';}"
+                  alt="Beyaz zambak çiçeği"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="pt-2.5 px-1 flex items-center justify-between font-hand text-xl text-[#5e2a32]">
+                <span>♥ 2027</span>
+                <span class="text-base text-[#8b4a52]">Zambak</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="relative z-10 mt-8 pt-4 border-t border-[#8b4a52]/15 flex justify-center sm:justify-end">
+          <a href="https://www.youtube.com/watch?v=ZdQ2QCCRfLc&list=RDZdQ2QCCRfLc&start_radio=1"
+             target="_blank" rel="noopener noreferrer"
+             class="btn-anim w-full sm:w-auto flex items-center justify-center sm:justify-start gap-3 px-5 py-3 rounded-xl bg-[#fff7f3]/95 border border-[#8b4a52]/25 shadow-sm">
+            <span class="w-9 h-9 shrink-0 rounded-lg bg-[#ff0000] text-white flex items-center justify-center text-sm font-bold">
+              ▶
+            </span>
+            <span class="text-left">
+              <span class="block text-xs font-bold text-[#4c2329]">anything — Adrianne Lenker</span>
+              <span class="block text-[11px] text-[#7c4249]">YouTube'da aç</span>
+            </span>
+          </a>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div id="infoModal" class="fixed inset-0 z-80 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-[#fdf1ea] border border-[#8b4a52]/30 p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[#8b4a52]/15 pb-3 mb-4">
+        <h3 id="modalTitle" class="font-serif-elegant text-2xl font-bold text-[#5e1924]"></h3>
+        <button onclick="closeModal()" class="text-sm font-semibold text-[#7c4249] hover:text-[#b9382f] px-2 py-1">Kapat ✕</button>
+      </div>
+      <div id="modalBody" class="text-sm sm:text-base text-[#4c2329] leading-relaxed"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1 Ocak 2027 00:00:00 İstanbul (UTC+3)
+    const TARGET_MS = Date.parse('2027-01-01T00:00:00+03:00');
+    const NTFY_TOPIC = 'ceylin-2027-gizli-9482';
+
+    let unlocked = false;
+    const lockScreen = document.getElementById('lockScreen');
+    const mainContent = document.getElementById('mainContent');
+    const cdDays = document.getElementById('cdDays');
+    const cdHours = document.getElementById('cdHours');
+    const cdMinutes = document.getElementById('cdMinutes');
+    const cdSeconds = document.getElementById('cdSeconds');
+
+    const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+
+    function unlockSite() {
+      if (unlocked) return;
+      unlocked = true;
+      lockScreen.style.display = 'none';
+      mainContent.classList.remove('hidden');
+      celebrate();
+    }
+
+    function updateCountdown() {
+      const diff = TARGET_MS - Date.now();
+      if (diff <= 0) {
+        cdDays.textContent = cdHours.textContent = cdMinutes.textContent = cdSeconds.textContent = '00';
+        unlockSite();
+        return;
+      }
+      const total = Math.floor(diff / 1000);
+      cdDays.textContent = pad(Math.floor(total / 86400));
+      cdHours.textContent = pad(Math.floor((total % 86400) / 3600));
+      cdMinutes.textContent = pad(Math.floor((total % 3600) / 60));
+      cdSeconds.textContent = pad(total % 60);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 500);
+
+    const lightsWrap = document.getElementById('stringLights');
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement('span');
+      b.className = 'bulb';
+      b.style.left = (4 + i * 6.8) + '%';
+      b.style.top = (10 + Math.sin(i * 0.7) * 11) + 'px';
+      b.style.animationDelay = (i * 0.2) + 's';
+      lightsWrap.appendChild(b);
+    }
+    const ambientLayer = document.getElementById('ambientLayer');
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement('span');
+      s.className = 'snow-dot';
+      const size = 3 + Math.random() * 4;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = (Math.random() * 100) + 'vw';
+      s.style.setProperty('--drift', (-24 + Math.random() * 48) + 'px');
+      s.style.animationDuration = (7 + Math.random() * 8) + 's';
+      s.style.animationDelay = (-Math.random() * 10) + 's';
+      ambientLayer.appendChild(s);
+    }
+
+    async function respond(choice) {
+      celebrate();
+      const statusEl = document.getElementById('responseStatus');
+      statusEl.classList.remove('hidden');
+      statusEl.textContent = '✨ Cevabın iletildi ♥';
+
+      const timeStr = new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' });
+      try {
+        await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+          method: 'POST',
+          headers: { 'Title': 'Ceylin 2027 Cevabi', 'Priority': 'high', 'Tags': 'heart,sparkles' },
+          body: `Secim: ${choice}\nSaat: ${timeStr}`
+        });
+      } catch (e) {}
+
+      openModal('accepted', choice);
+    }
+
+    function openModal(type, extra = '') {
+      const modal = document.getElementById('infoModal');
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+
+      if (type === 'note') {
+        title.textContent = 'Not';
+        body.innerHTML = `<p>2027 ilk dileği: hep yan yana.</p>`;
+      } else if (type === 'accepted') {
+        title.textContent = 'Tamamdır ♥';
+        body.innerHTML = `<p class="mb-2 font-semibold text-[#5e1924]">${extra}</p><p>Bildirim gönderildi ✨</p>`;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('infoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function celebrate() {
+      const palette = ['#d6453a', '#f6c97b', '#fff4ec', '#992838'];
+      for (let i = 0; i < 55; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.left = (Math.random() * 100) + 'vw';
+        p.style.width = (6 + Math.random() * 8) + 'px';
+        p.style.height = (10 + Math.random() * 10) + 'px';
+        p.style.background = palette[i % palette.length];
+        p.style.animationDuration = (2.1 + Math.random() * 2.4) + 's';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 4800);
+      }
+    }
+  </script>
+</body>
+</html>
